@@ -20,7 +20,7 @@ const ToastHelper = {
         
         const toastId = 'toast-' + Date.now();
         const bgColor = type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#ffc107';
-        const icon = type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ';
+    const icon = type === 'success' ? 'OK' : type === 'error' ? 'X' : 'i';
         
         const toast = document.createElement('div');
         toast.id = toastId;

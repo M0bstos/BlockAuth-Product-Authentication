@@ -146,7 +146,7 @@ const SteganographyHelper = (function() {
         // Authenticity badge
         ctx.font = 'bold 22px Inter, Arial, sans-serif';
         ctx.fillStyle = '#667eea';
-        ctx.fillText('🔒 VERIFIED AUTHENTIC', canvas.width / 2, canvas.height / 2 + 70);
+    ctx.fillText('VERIFIED AUTHENTIC', canvas.width / 2, canvas.height / 2 + 70);
         
         // Bottom text
         ctx.font = '14px Inter, Arial, sans-serif';
@@ -195,9 +195,9 @@ const SteganographyHelper = (function() {
             binaryMessage += binary;
         }
         
-        console.log('📝 Embedding message:', text);
-        console.log('📊 Binary length:', binaryMessage.length, 'bits');
-        console.log('💾 Image capacity:', Math.floor(data.length / 4) * 3, 'bits');
+    console.log('Embedding message:', text);
+    console.log('Binary length:', binaryMessage.length, 'bits');
+    console.log('Image capacity:', Math.floor(data.length / 4) * 3, 'bits');
         
         // Check capacity
         const maxCapacity = Math.floor(data.length / 4) * 3;
@@ -216,7 +216,7 @@ const SteganographyHelper = (function() {
         }
         
         ctx.putImageData(imageData, 0, 0);
-        console.log('✅ Message embedded successfully!');
+    console.log('Message embedded successfully!');
         return canvas;
     }
     
@@ -248,7 +248,7 @@ const SteganographyHelper = (function() {
             message += String.fromCharCode(charCode);
         }
         
-        console.log('📤 Extracted message:', message);
+    console.log('Extracted message:', message);
         return message;
     }
     
@@ -287,7 +287,7 @@ const SteganographyHelper = (function() {
             
             // 2. Generate HMAC signature
             const signature = await generateHMAC(productData.serialNumber, CONFIG.SECRET_KEY);
-            console.log('🔐 Generated signature for:', productData.serialNumber);
+            console.log('Generated signature for:', productData.serialNumber);
             
             // 3. Create authenticated message
             const authenticatedMessage = `${productData.serialNumber}|${signature}`;
@@ -298,7 +298,7 @@ const SteganographyHelper = (function() {
             return stegoCanvas;
             
         } catch (error) {
-            console.error('❌ Error generating stego image:', error);
+            console.error('Error generating stego image:', error);
             throw error;
         }
     }
@@ -357,7 +357,7 @@ const SteganographyHelper = (function() {
             };
             
         } catch (error) {
-            console.error('❌ Error verifying stego image:', error);
+            console.error('Error verifying stego image:', error);
             return {
                 valid: false,
                 serialNumber: null,

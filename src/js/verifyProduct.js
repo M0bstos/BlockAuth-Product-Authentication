@@ -85,7 +85,7 @@ AppVerify = {
         web3.eth.getAccounts(function(error,accounts){
 
             if(error) {
-                console.error('❌ Error getting accounts:', error);
+                console.error('Error getting accounts:', error);
                 ToastHelper.error('Failed to get account. Please connect MetaMask.');
                 return;
             }
@@ -101,19 +101,19 @@ AppVerify = {
 
             }).then(function(result){
                 
-                console.log('✅ Verification Result:', result);
+                console.log('Verification Result:', result);
 
                 var t= "";
 
                 var tr="<tr>";
                 if(result){
                     tr+="<td>"+ "Genuine Product."+"</td>";
-                    console.log('✅ GENUINE PRODUCT!');
-                    ToastHelper.success('✓ Product is GENUINE! This product belongs to the consumer.');
+                    console.log('GENUINE PRODUCT!');
+                    ToastHelper.success('Product is GENUINE! This product belongs to the consumer.');
                 }else{
                     tr+="<td>"+ "Fake Product."+"</td>";
-                    console.log('❌ FAKE PRODUCT!');
-                    ToastHelper.error('✗ WARNING: FAKE PRODUCT! This product does not belong to this consumer.');
+                    console.log('FAKE PRODUCT!');
+                    ToastHelper.error('WARNING: FAKE PRODUCT! This product does not belong to this consumer.');
                 }
                 tr+="</tr>";
                 t+=tr;
@@ -129,7 +129,7 @@ AppVerify = {
                     addElem.innerHTML = account;
                 }
            }).catch(function(err){
-               console.error('❌ Verification Failed:', err.message);
+               console.error('Verification Failed:', err.message);
                console.error('Full Error:', err);
                ToastHelper.error(`Verification failed: ${err.message}`);
            })

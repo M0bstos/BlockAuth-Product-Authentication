@@ -361,7 +361,7 @@
             // Clear any previous content
             qrReaderDiv.innerHTML = `
                 <div style="text-align: center; padding: 20px; background: white; border-radius: 8px;">
-                    <p style="color: #666; margin-bottom: 16px;">📸 Initializing camera...</p>
+                    <p style="color: #666; margin-bottom: 16px;">Initializing camera...</p>
                 </div>
             `;
             
@@ -385,7 +385,7 @@
                 console.error('Failed to start scanner:', err);
                 qrReaderDiv.innerHTML = `
                     <div style="text-align: center; padding: 20px; background: #fff3cd; border-radius: 8px;">
-                        <p style="color: #856404; margin: 0;">⚠️ Camera access denied or not available</p>
+                        <p style="color: #856404; margin: 0;">Camera access denied or not available</p>
                         <small style="color: #666;">Please allow camera permissions or enter manually</small>
                     </div>
                 `;
@@ -419,7 +419,7 @@
                     if (qrReaderDiv) {
                         qrReaderDiv.innerHTML = `
                             <div style="text-align: center; padding: 20px; background: #d4edda; border-radius: 8px;">
-                                <p style="color: #155724; margin: 0;">✅ Scan complete!</p>
+                                <p style="color: #155724; margin: 0;">Scan complete!</p>
                                 <p style="color: #155724; margin: 8px 0 0 0; font-size: 14px;">${decodedText}</p>
                             </div>
                         `;
@@ -519,7 +519,7 @@
             reader.onload = function(e) {
                 img.src = e.target.result;
                 preview.style.display = 'block';
-                status.innerHTML = '<p style="color: #ffc107;">⏳ Scanning QR code...</p>';
+                status.innerHTML = '<p style="color: #ffc107;">Scanning QR code...</p>';
             };
             reader.readAsDataURL(file);
             
@@ -537,7 +537,7 @@
                     document.getElementById('scannedForm').style.display = 'block';
                     
                     status.innerHTML = `
-                        <p style="color: #28a745; font-weight: 500;">✅ QR Code decoded successfully!</p>
+                        <p style="color: #28a745; font-weight: 500;">QR Code decoded successfully!</p>
                         <p style="color: #666; font-size: 14px; margin-top: 8px;">Product SN: ${decodedText}</p>
                     `;
                     
@@ -549,7 +549,7 @@
                 .catch(err => {
                     console.error('QR decode error:', err);
                     status.innerHTML = `
-                        <p style="color: #dc3545;">❌ Could not read QR code from this image</p>
+                        <p style="color: #dc3545;">Could not read QR code from this image</p>
                         <small style="color: #666;">Please ensure the image contains a clear QR code</small>
                     `;
                     

@@ -81,7 +81,7 @@ App = {
         web3.eth.getAccounts(function(error,accounts){
 
             if(error) {
-                console.error('❌ Error getting accounts:', error);
+                console.error('Error getting accounts:', error);
                 ToastHelper.error('Failed to get account. Please connect MetaMask.');
                 return;
             }
@@ -96,7 +96,7 @@ App = {
                 return productInstance.getPurchaseHistory(web3.utils.asciiToHex(consumerCode),{from:account});
 
             }).then(function(result){
-                console.log('✅ Query Successful!');
+                console.log('Query Successful!');
                 console.log('Raw Result:', result);
                 
                 var productSNs=[];
@@ -141,7 +141,7 @@ App = {
                 ToastHelper.success(`Found ${purchaseCount} purchase(s) in history`);
 
            }).catch(function(err){
-               console.error('❌ Query Failed:', err.message);
+               console.error('Query Failed:', err.message);
                console.error('Full Error:', err);
                ToastHelper.error(`Failed to fetch purchase history: ${err.message}`);
            })

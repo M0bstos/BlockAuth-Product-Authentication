@@ -90,7 +90,7 @@ AppSellSeller = {
         web3.eth.getAccounts(function(error,accounts){
 
             if(error) {
-                console.error('❌ Error getting accounts:', error);
+                console.error('Error getting accounts:', error);
                 ToastHelper.error('Failed to get account. Please connect MetaMask.');
                 return;
             }
@@ -103,8 +103,8 @@ AppSellSeller = {
                 productInstance=instance;
                 console.log('Contract Instance:', productInstance.address);
                 return productInstance.sellerSellProduct(web3.utils.asciiToHex(productSN),web3.utils.asciiToHex(consumerCode), {from:account});
-             }).then(function(result){
-                console.log('✅ Transaction Successful!');
+                 }).then(function(result){
+                     console.log('Transaction Successful!');
                 console.log('Transaction Hash:', result.tx);
                 console.log('Block Number:', result.receipt.blockNumber);
                 console.log('Gas Used:', result.receipt.gasUsed.toString());
@@ -117,7 +117,7 @@ AppSellSeller = {
                 }, 2000);
 
             }).catch(function(err){
-                console.error('❌ Transaction Failed:', err.message);
+                console.error('Transaction Failed:', err.message);
                 console.error('Full Error:', err);
                 ToastHelper.error(`Failed to sell product: ${err.message}`);
             });

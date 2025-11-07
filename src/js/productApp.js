@@ -103,7 +103,7 @@ App = {
         web3.eth.getAccounts(function(error,accounts){
 
             if(error) {
-                console.error('❌ Error getting accounts:', error);
+                console.error('Error getting accounts:', error);
                 ToastHelper.error('Failed to get account. Please connect MetaMask.');
                 return;
             }
@@ -117,7 +117,7 @@ App = {
                 console.log('Contract Instance:', productInstance.address);
                 return productInstance.addProduct(web3.utils.asciiToHex(manufacturerID),web3.utils.asciiToHex(productName), web3.utils.asciiToHex(productSN), web3.utils.asciiToHex(productBrand), productPrice, {from:account});
              }).then(function(result){
-                console.log('✅ Transaction Successful!');
+                console.log('Transaction Successful!');
                 console.log('Transaction Hash:', result.tx);
                 console.log('Block Number:', result.receipt.blockNumber);
                 console.log('Gas Used:', result.receipt.gasUsed.toString());
@@ -141,7 +141,7 @@ App = {
                 document.getElementById('productPrice').value='';
 
             }).catch(function(err){
-                console.error('❌ Transaction Failed:', err.message);
+                console.error('Transaction Failed:', err.message);
                 console.error('Full Error:', err);
                 ToastHelper.error(`Failed to add product: ${err.message}`);
             });
@@ -201,7 +201,7 @@ async function generateStegoImageForProduct(productData) {
         
         // Try to generate with Gemini AI
         try {
-            updateLoadingText('🎨 Generating AI image with Gemini...');
+            updateLoadingText('Generating AI image with Gemini...');
             updateLoadingText('Generating AI image with Gemini...');
             console.log('[STEGO] Calling Gemini API...');
             
@@ -225,13 +225,13 @@ async function generateStegoImageForProduct(productData) {
             }
             
             console.log('[STEGO] Gemini image received, converting to canvas...');
-            updateLoadingText('🖼️ Processing AI image...');
+            updateLoadingText('Processing AI image...');
             baseCanvas = await base64ToCanvas(data.image);
             console.log('[STEGO] Using Gemini-generated image');
             
         } catch (geminiError) {
             console.log('[STEGO] Gemini failed, using fallback:', geminiError.message);
-            updateLoadingText('⚠️ Using fallback image generation...');
+            updateLoadingText('Using fallback image generation...');
             ToastHelper.warning('Using fallback image (Gemini unavailable)');
             
             // Fallback to canvas-generated image
@@ -243,7 +243,7 @@ async function generateStegoImageForProduct(productData) {
         }
         
         // Generate HMAC signature
-        updateLoadingText('🔐 Generating security signature...');
+    updateLoadingText('Generating security signature...');
         console.log('[STEGO] Generating HMAC signature...');
         const signature = await SteganographyHelper.generateHMAC(
             productData.serialNumber, 
@@ -255,12 +255,12 @@ async function generateStegoImageForProduct(productData) {
         console.log('[STEGO] Authenticated message created:', authenticatedMessage.substring(0, 50) + '...');
         
         // Embed into image
-        updateLoadingText('📝 Embedding data into image...');
+    updateLoadingText('Embedding data into image...');
         console.log('[STEGO] Embedding steganographic data...');
         const stegoCanvas = SteganographyHelper.embedText(baseCanvas, authenticatedMessage);
         
         // Display the image
-        updateLoadingText('✨ Finalizing...');
+    updateLoadingText('Finalizing...');
         
         if (isStandalonePage) {
             const outputCanvas = document.getElementById('productCanvas');
@@ -292,11 +292,11 @@ async function generateStegoImageForProduct(productData) {
             document.getElementById('modal-image-display').style.display = 'block';
         }
         
-        console.log('[STEGO] ✅ Image generation complete!');
-        ToastHelper.success('🎨 Product sticker generated successfully!');
+    console.log('[STEGO] Image generation complete!');
+    ToastHelper.success('Product sticker generated successfully!');
         
     } catch (error) {
-        console.error('[STEGO] ❌ Error:', error);
+    console.error('[STEGO] Error:', error);
         ToastHelper.error(`Failed to generate image: ${error.message}`);
         
         // Hide loading states

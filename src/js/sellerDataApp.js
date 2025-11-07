@@ -81,7 +81,7 @@ AppSellerData = {
         web3.eth.getAccounts(function(error,accounts){
 
             if(error) {
-                console.error('❌ Error getting accounts:', error);
+                console.error('Error getting accounts:', error);
                 ToastHelper.error('Failed to get account. Please connect MetaMask.');
                 return;
             }
@@ -96,7 +96,7 @@ AppSellerData = {
                 return productInstance.querySellersList(web3.utils.asciiToHex(manufacturerCode),{from:account});
 
             }).then(function(result){
-                console.log('✅ Query Successful!');
+                console.log('Query Successful!');
                 console.log('Raw Result:', result);
                 
                 var sellerId=[];
@@ -165,7 +165,7 @@ AppSellerData = {
                 ToastHelper.success(`Found ${sellerCount} seller(s) for manufacturer ${manufacturerCode}`);
 
            }).catch(function(err){
-               console.error('❌ Query Failed:', err.message);
+               console.error('Query Failed:', err.message);
                console.error('Full Error:', err);
                ToastHelper.error(`Failed to query sellers: ${err.message}`);
            })
