@@ -143,6 +143,14 @@ BlockAuth creates an immutable blockchain record for each product with:
 └───────────────────────────────────────────────────────────────────┘
 ```
 
+<div align="center">
+
+![System Architecture](docs/images/system-architecture-diagram.png)
+
+*Complete system architecture showing frontend, blockchain, and steganography layers*
+
+</div>
+
 ### Workflow
 
 1. **Product Registration**: Manufacturer registers product with unique serial number on blockchain
@@ -151,6 +159,14 @@ BlockAuth creates an immutable blockchain record for each product with:
 4. **Product Distribution**: Blockchain tracks transfer from manufacturer → seller → consumer
 5. **Verification**: Consumer scans/uploads sticker; system extracts hidden data and verifies on blockchain
 6. **Authentication**: Smart contract confirms authenticity and ownership history
+
+<div align="center">
+
+![Blockchain Sequence Diagram](docs/images/blockchain-sequence-diagram.png)
+
+*Detailed sequence diagram showing product lifecycle from registration to verification*
+
+</div>
 
 ---
 
@@ -273,6 +289,14 @@ This deploys the smart contracts to your local Ganache blockchain. Note the depl
    - In Ganache, copy a private key from any account
    - MetaMask → Import Account → Paste private key
 
+<div align="center">
+
+![MetaMask Configuration](docs/images/metamask-test-account.png)
+
+*MetaMask configured with Ganache test account*
+
+</div>
+
 ### **Step 7: Configure Environment Variables (Optional)**
 
 For AI sticker generation, create a `.env` file:
@@ -306,6 +330,14 @@ This starts the API server on `http://localhost:3002`
 
 🎉 **You're ready to use BlockAuth!**
 
+<div align="center">
+
+![Initial Dashboard](docs/images/initial-dashboard.png)
+
+*BlockAuth landing page with role-based access portals*
+
+</div>
+
 ---
 
 ## 📖 Usage Guide
@@ -326,6 +358,14 @@ This starts the API server on `http://localhost:3002`
    - Click "Generate Sticker" (AI-powered with Gemini)
    - Click "Register Product" to add to blockchain
 
+<div align="center">
+
+![Sticker Generation UI](docs/images/sticker-generation-ui.png)
+
+*AI-powered product sticker generation interface*
+
+</div>
+
 3. **Sell to Seller**
    - Click "Sell to Seller" card
    - Enter product serial number
@@ -335,6 +375,14 @@ This starts the API server on `http://localhost:3002`
 4. **View Products**
    - See all registered products
    - Check product status (Available/Sold)
+
+<div align="center">
+
+![Product Sticker Example](docs/images/product-sticker.png)
+
+*AI-generated product sticker with embedded steganographic data*
+
+</div>
 
 ### **For Sellers**
 
@@ -368,6 +416,22 @@ This starts the API server on `http://localhost:3002`
    - System extracts hidden data using steganography
    - Verifies HMAC signature
    - Checks blockchain for authenticity
+
+<div align="center">
+
+![Sticker Authentication UI](docs/images/sticker-authentication-ui.png)
+
+*Upload and verify product sticker using steganography*
+
+</div>
+
+<div align="center">
+
+![Product Verification Success](docs/images/product-genuinity-confirmation-ui.png)
+
+*Successful product authenticity verification with blockchain confirmation*
+
+</div>
 
 3. **View Purchase History**
    - Click "Purchase History"
@@ -433,6 +497,14 @@ struct productItem {
 ### **LSB (Least Significant Bit) Steganography**
 
 BlockAuth uses LSB steganography to hide authentication data within AI-generated product sticker images.
+
+<div align="center">
+
+![Steganography Pipeline](docs/images/stego-pipeline-diagram.png)
+
+*Complete steganography pipeline: encoding authentication data into stickers and verification workflow*
+
+</div>
 
 #### **How It Works**
 
